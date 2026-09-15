@@ -53,6 +53,7 @@ The HAL directory structure detailed below.
 |   |   ├── pic32cm_sg_gc — DFP header files for PIC32CM SG/GC family devices
 │   │   ├── pic32cx_sg    — DFP header files for PIC32CX SG family devices
 │   │   ├── pic32cz_ca    — DFP header files for PIC32CZ CA family devices
+│   │   ├── pic32cz_ca70_mc70 — DFP header files for PIC32CZ CA70/MC70 family devices
 │   │   ├── pic32cx_bz    — DFP header files for PIC32CX BZ family devices
 │   │
 │   └── sam
