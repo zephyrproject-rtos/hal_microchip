@@ -27,7 +27,6 @@ static const uint64_t g_init_marker = INIT_MARKER;
 /*==============================================================================
  * Local functions.
  */
-static void check_config_l2_scratchpad(void);
 
 /***************************************************************************//**
  * See mss_l2_scratch.h for details of how to use this function.
@@ -37,6 +36,10 @@ __attribute__((weak)) uint64_t end_l2_scratchpad_address(void)
    return (uint64_t)(ZERO_DEVICE_BOTTOM + (LIBERO_SETTING_NUM_SCRATCH_PAD_WAYS
            * WAY_BYTE_LENGTH));
 }
+
+#ifndef __ZEPHYR__
+static void check_config_l2_scratchpad(void);
+#endif
 
 /***************************************************************************//**
  * See mss_l2_scratch.h for details of how to use this function.
@@ -104,9 +107,10 @@ __attribute__((weak)) void config_l2_cache(void)
      * confirm the amount of l2lim used in the Linker script has been allocated
      * in the MSS Configurator
      */
+#ifndef __ZEPHYR__
     ASSERT(((const uint64_t)&__l2lim_end - (const uint64_t)&__l2lim_start)\
             <= ((15U - LIBERO_SETTING_WAY_ENABLE) * WAY_BYTE_LENGTH));
-
+#endif
     /*
      * Set the number of ways that will be shared between cache and scratchpad.
      */
@@ -119,7 +123,9 @@ __attribute__((weak)) void config_l2_cache(void)
 
     /* The scratchpad has already been set-up, first check enough space before
      * copying */
+#ifndef __ZEPHYR__
     check_config_l2_scratchpad();
+#endif
 
     /* If you are not using scratchpad, no need to include the following code */
 
@@ -225,6 +231,8 @@ __attribute__((weak)) void config_l2_cache(void)
  *  These linker symbols specify the start address and length of the scratchpad.
  *  The scratchpad must be located within the Zero Device memory range.
  */
+
+#ifndef __ZEPHYR__
 static void check_config_l2_scratchpad(void)
 {
     extern char __l2_scratchpad_vma_start;
@@ -252,6 +260,7 @@ static void check_config_l2_scratchpad(void)
 
     ASSERT(LIBERO_SETTING_NUM_SCRATCH_PAD_WAYS >= n_scratchpad_ways);
 }
+#endif
 
 /***************************************************************************//**
  * See mss_l2_scratch.h for details of how to use this function.
