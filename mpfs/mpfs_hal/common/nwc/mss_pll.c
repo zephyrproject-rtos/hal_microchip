@@ -204,8 +204,13 @@ static void mss_mux_pre_mss_pll_config(void)
  * eNVM as it will do as we approach the return instruction
  * The mb() makes sure order of processing is not changed by the compiler
  ******************************************************************************/
-__attribute__((section(".ram_codetext"))) \
-        static void mss_mux_post_mss_pll_config(void)
+#if __ZEPHYR__ && CONFIG_XIP
+#include <zephyr/toolchain.h>
+__attribute__((noinline))
+#else
+__attribute__((section(".ram_codetext")))
+#endif
+static void mss_mux_post_mss_pll_config(void)
 {
    /*
     * Modify the eNVM clock, so it now matches new MSS clock
@@ -504,7 +509,9 @@ void sgmii_mux_config(uint8_t option)
  ******************************************************************************/
 void mss_pll_config(void)
 {
+#ifndef __ZEPHYR__
     copy_switch_code(); /* copy switch code to RAM */
+#endif
 
     MSS_SCB_DDR_PLL->SOFT_RESET     = PLL_INIT_AND_OUT_OF_RESET;
     MSS_SCB_MSS_PLL->SOFT_RESET     = PLL_INIT_AND_OUT_OF_RESET;

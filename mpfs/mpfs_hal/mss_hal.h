@@ -35,9 +35,15 @@ typedef long            ssize_t;
  * mss_sw_config.h may be edited as required and should be located outside the
  * mpfs_hal folder
  */
+#if !defined(__ZEPHYR__)
 #include "mpfs_hal_config/mss_sw_config.h"
+#endif
+/*
+ * The hw_platform.h is included here only. It must be included after
+ * mss_sw_config.h. This allows defines in hw_platform.h be overload from
+ * mss_sw_config.h if necessary.
+ * */
 #include "common/atomic.h"
-#include "common/bits.h"
 #include "common/encoding.h"
 /*
  * The fpga_design_config.h is included here only. It must be included after
