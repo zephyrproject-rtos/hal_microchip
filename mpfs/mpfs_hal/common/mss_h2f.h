@@ -14,7 +14,9 @@
 #ifndef MSS_M2F_H
 #define MSS_M2F_H
 
+#ifndef __ZEPHYR__
 #include "mpfs_hal_config/mss_sw_config.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2019-2025 Microchip FPGA Embedded Systems Solutions.
+ * Copyright 2019-2026 Microchip FPGA Embedded Systems Solutions.
  *
  * SPDX-License-Identifier: MIT
  *
@@ -27,10 +27,10 @@
 #ifndef FPGA_DESIGN_CONFIG_H_
 #define FPGA_DESIGN_CONFIG_H_
 
-#define  LIBERO_SETTING_MSS_CONFIGURATOR_VERSION                    "2023.2"
+#define  LIBERO_SETTING_MSS_CONFIGURATOR_VERSION                    "2025.2"
 #define  LIBERO_SETTING_DESIGN_NAME                                 "ICICLE_MSS"
 #define  LIBERO_SETTING_MPFS_PART                                   "MPFS250T_ES"
-#define  LIBERO_SETTING_GENERATION_DATE                             "01-08-2024_11:10:03"
+#define  LIBERO_SETTING_GENERATION_DATE                             "09-08-2026_15:56:02"
 #define  LIBERO_SETTING_XML_VERSION                                 "0.6.8"
 #define  LIBERO_SETTING_XML_VERSION_MAJOR                           0
 #define  LIBERO_SETTING_XML_VERSION_MINOR                           6

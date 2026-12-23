@@ -157,7 +157,7 @@ void sleep_cycles(uint64_t ncycles)
 __attribute__((aligned(16))) uint64_t get_program_counter(void)
 {
     uint64_t prog_counter;
-    asm volatile ("auipc %0, 0" : "=r"(prog_counter));
+    __asm__ volatile ("auipc %0, 0" : "=r"(prog_counter));
     return (prog_counter);
 }
 
@@ -168,7 +168,7 @@ __attribute__((aligned(16))) uint64_t get_program_counter(void)
 uint64_t get_stack_pointer(void)
 {
     uint64_t stack_pointer;
-    asm volatile ("addi %0, sp, 0" : "=r"(stack_pointer));
+    __asm__ volatile ("addi %0, sp, 0" : "=r"(stack_pointer));
     return (stack_pointer);
 }
 
@@ -183,7 +183,7 @@ uint64_t get_stack_pointer(void)
 uint64_t get_tp_reg(void)
 {
     uint64_t tp_reg_val;
-    asm volatile ("addi %0, tp, 0" : "=r"(tp_reg_val));
+    __asm__ volatile ("addi %0, tp, 0" : "=r"(tp_reg_val));
     return (tp_reg_val);
 }
 

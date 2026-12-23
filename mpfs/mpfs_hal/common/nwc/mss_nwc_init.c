@@ -30,8 +30,9 @@ g5_mss_top_scb_regs_TypeDef     * const SCB_REGS            = (g5_mss_top_scb_re
 /*******************************************************************************
  * Local functions
  */
+#ifndef __ZEPHYR__
 static uint64_t report_status_functions(MSS_REPORT_STATUS report_status, uint64_t next_time);
-
+#endif
 /*******************************************************************************
  * extern defined functions
  */
@@ -348,6 +349,7 @@ uint8_t mss_nwc_init_ddr(void)
  * Used to call user boot functions for feedback during boot
  * @param report_status
  */
+#ifndef __ZEPHYR__
 static uint64_t report_status_functions(MSS_REPORT_STATUS report_status, uint64_t next_time)
 {
     if (next_time <= rdcycle())
@@ -364,7 +366,7 @@ static uint64_t report_status_functions(MSS_REPORT_STATUS report_status, uint64_
     }
     return next_time;
 }
-
+#endif
 /**
  *  Application can create own function to show progress
  */

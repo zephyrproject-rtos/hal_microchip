@@ -40,6 +40,7 @@ uint64_t readmtime(void)
  * Configure system tick
  * @return SUCCESS or FAIL
  */
+#ifndef __ZEPHYR__
 uint32_t SysTick_Config(void)
 {
     const uint32_t tick_rate[5] = {HART0_TICK_RATE_MS,    HART1_TICK_RATE_MS    ,HART2_TICK_RATE_MS    ,HART3_TICK_RATE_MS    ,HART4_TICK_RATE_MS};
@@ -70,6 +71,7 @@ uint32_t SysTick_Config(void)
 
     return (ret_val);
 }
+#endif
 
 /**
  * Disable system tick interrupt

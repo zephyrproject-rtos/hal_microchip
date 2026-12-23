@@ -33,6 +33,18 @@
 #ifndef RISCV_CSR_ENCODING_H
 #define RISCV_CSR_ENCODING_H
 
+/*
+ * When building under Zephyr, csr.h already provides the MSTATUS_*,
+ * SSTATUS_*, DCSR_*, MIP_*, IRQ_*, PMP_*, PTE_* and related constants
+ * with identical values.  Skip them here to avoid redefinition warnings.
+ * The CSR accessor macros (read_csr, write_csr, etc.) below do NOT
+ * clash -- Zephyr uses different names (csr_read, csr_write, etc.) --
+ * so they are always provided.
+ */
+#ifdef ZEPHYR_INCLUDE_ARCH_RISCV_CSR_H_
+/* Constants already supplied by <zephyr/arch/riscv/csr.h>. */
+#else
+
 #define MSTATUS_UIE         0x00000001
 #define MSTATUS_SIE         0x00000002
 #define MSTATUS_HIE         0x00000004
@@ -203,6 +215,18 @@
 
 #define PTE_TABLE(PTE) (((PTE) & (PTE_V | PTE_R | PTE_W | PTE_X)) == PTE_V)
 
+#endif /* !ZEPHYR_INCLUDE_ARCH_RISCV_CSR_H_ */
+
+/* MCAUSE and SPTBR defines are not provided by Zephyr's csr.h,
+ * so they are always defined here.
+ */
+#ifndef MCAUSE32_CAUSE
+#define MCAUSE32_CAUSE       0x7FFFFFFF
+#define MCAUSE64_CAUSE       0x7FFFFFFFFFFFFFFF
+#define MCAUSE32_INT         0x80000000
+#define MCAUSE64_INT         0x8000000000000000
+#endif
+
 #ifdef __riscv
 
 #if __riscv_xlen == 64
@@ -228,26 +252,26 @@
 #ifdef __GNUC__
 
 #define read_reg(reg) ({ unsigned long __tmp; \
-  asm volatile ("mv %0, " #reg : "=r"(__tmp)); \
+  __asm__ volatile ("mv %0, " #reg : "=r"(__tmp)); \
   __tmp; })
 
 #define read_csr(reg) __extension__({ unsigned long __tmp; \
-  asm volatile ("csrr %0, " #reg : "=r"(__tmp)); \
+  __asm__ volatile ("csrr %0, " #reg : "=r"(__tmp)); \
   __tmp; })
 
 #define write_csr(reg, val) __extension__({ \
-  asm volatile ("csrw " #reg ", %0" :: "rK"(val)); })
+  __asm__ volatile ("csrw " #reg ", %0" :: "rK"(val)); })
 
 #define swap_csr(reg, val) ({ unsigned long __tmp; \
-  asm volatile ("csrrw %0, " #reg ", %1" : "=r"(__tmp) : "rK"(val)); \
+  __asm__ volatile ("csrrw %0, " #reg ", %1" : "=r"(__tmp) : "rK"(val)); \
   __tmp; })
 
 #define set_csr(reg, bit) __extension__({ unsigned long __tmp; \
-  asm volatile ("csrrs %0, " #reg ", %1" : "=r"(__tmp) : "rK"(bit)); \
+  __asm__ volatile ("csrrs %0, " #reg ", %1" : "=r"(__tmp) : "rK"(bit)); \
   __tmp; })
 
 #define clear_csr(reg, bit) __extension__({ unsigned long __tmp; \
-  asm volatile ("csrrc %0, " #reg ", %1" : "=r"(__tmp) : "rK"(bit)); \
+  __asm__ volatile ("csrrc %0, " #reg ", %1" : "=r"(__tmp) : "rK"(bit)); \
   __tmp; })
 
 #if 0
