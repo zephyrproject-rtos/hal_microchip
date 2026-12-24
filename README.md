@@ -20,6 +20,7 @@ The HAL directory structure detailed below.
 │       │   ├── sam_d5x_e5x — dt-binding header files for SAM_D5X_E5X family devices
 │       │   ├── sama7d6     — dt-binding header files for SAMA7D6 family devices
 │       │   ├── sama7g5     — dt-binding header files for SAMA7G5 family devices
+│       │   ├── samrh7x     — dt-binding header files for SAMRH7X family devices
 |       |
 │       ├── pic32c
 |       |   ├── pic32ck_sg_gc — dt-binding header files for PIC32CK SG/GC family devices
@@ -61,6 +62,7 @@ The HAL directory structure detailed below.
 │       ├── sam_d5x_e5x — DFP header files for SAM_D5X_E5X family devices
 │       ├── sama7d6     — DFP header files for SAMA7D6 family devices
 │       ├── sama7g5     — DFP header files for SAMA7G5 family devices
+│       ├── samrh7x     — DFP header files for SAMRH7X family devices
 │
 ├── touch
 │   ├── ptc
